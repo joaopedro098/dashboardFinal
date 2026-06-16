@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciamento de Logística</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #0f172a; color: #f8fafc; padding: 2rem; min-height: 100vh; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; border-bottom: 1px solid #334155; padding-bottom: 1rem; }
+    h1 { color: #c084fc; font-size: 1.75rem; font-weight: 600; }
+    
+    .nav-group { display: flex; gap: 1rem; }
+    .btn-nav { display: inline-block; padding: 0.6rem 1.2rem; background: #334155; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 500; font-size: 0.9rem; transition: background 0.2s; border: 1px solid #475569; }
+    .btn-nav:hover { background: #475569; }
+    .btn-add-main { background: #a855f7 !important; border-color: #c084fc !important; }
+    .btn-add-main:hover { background: #7e22ce !important; }
+
+    h2 { color: #94a3b8; font-size: 1.1rem; margin-bottom: 1rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .table-container { background: #1e293b; border-radius: 12px; border: 1px solid #334155; overflow: hidden; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+    th { background-color: #111827; color: #94a3b8; font-weight: 600; padding: 1rem; border-bottom: 2px solid #334155; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+    td { padding: 1rem; border-bottom: 1px solid #334155; color: #e2e8f0; vertical-align: middle; }
+    tr:hover td { background-color: #243249; }
+    .id-column { font-family: monospace; color: #64748b; font-size: 0.9rem; }
+
+    .action-cell { display: flex; align-items: center; justify-content: flex-start; gap: 1.5rem; }
+    .form-inline { display: flex; align-items: center; gap: 0.5rem; }
+    .form-inline input { background: #0f172a; border: 1px solid #475569; border-radius: 6px; padding: 0.4rem 0.6rem; color: #fff; width: 100px; font-size: 0.85rem; }
+    .form-inline input:focus { border-color: #a855f7; outline: none; }
+    
+    .btn-check { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .btn-check:hover { background: #10b981; color: #fff; }
+    
+    .btn-delete { background: transparent; color: #f87171; border: none; font-size: 0.85rem; cursor: pointer; transition: color 0.2s; }
+    .btn-delete:hover { color: #ef4444; text-decoration: underline; }
+    
+    .empty-row { text-align: center; color: #64748b; padding: 3rem !important; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1> Painel de Entregas Pendentes</h1>
+      <div class="nav-group">
+        <a href="/cadastro" class="btn-nav btn-add-main">+ Nova Entrega</a>
+        <a href="/concluidas" class="btn-nav">Entregas Concluídas →</a>
+      </div>
+    </header>
+
+    <h2>Fila de Entrega Corrente</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 10%">ID</th>
+            <th style="width: 25%">Transportadora</th>
+            <th style="width: 25%">Região</th>
+            <th style="width: 15%">Prazo Estipulado</th>
+            <th style="width: 25%">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (typeof entregas !== 'undefined' && entregas && entregas.length > 0) { %>
+            <% entregas.forEach(entrega => { %>
+              <tr>
+                <td class="id-column">#<%= entrega.id_entrega %></td>
+                <td style="font-weight: 500;"><%= entrega.transportadora %></td>
+                <td><%= entrega.regiao %></td>
+                <td><span style="color: #fbbf24; font-weight: 500;"><%= entrega.prazo_days %> dias</span></td>
+                <td>
+                  <div class="action-cell">
+                    <form action="/entregas/concluir/<%= entrega.id_entrega %>" method="POST" class="form-inline">
+                      <input type="number" name="dias_reais" placeholder="Dias Reais" min="0" required>
+                      <button type="submit" class="btn-check">✓ Concluir</button>
+                    </form>
+                    <form action="/entregas/deletar/<%= entrega.id_entrega %>" method="POST" style="display: inline;">
+                      <button type="submit" class="btn-delete" onclick="return confirm('Tem certeza?')">Excluir</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colSpan="5" class="empty-row">Nenhuma entrega ativa na fila neste momento.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

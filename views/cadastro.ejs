@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar Entrega</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #0f172a; color: #f8fafc; padding: 2rem; min-height: 100vh; }
+    .container { max-width: 600px; margin: 0 auto; }
+    
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; border-bottom: 1px solid #334155; padding-bottom: 1rem; }
+    h1 { color: #c084fc; font-size: 1.75rem; font-weight: 600; }
+    
+    .btn-nav { display: inline-block; padding: 0.6rem 1.2rem; background: #334155; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 500; font-size: 0.9rem; transition: background 0.2s; border: 1px solid #475569; }
+    .btn-nav:hover { background: #475569; }
+
+    .card { background: #1e293b; border-radius: 12px; padding: 2rem; border: 1px solid #334155; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+    
+    .form-add { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    label { color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    
+    .form-add input { background: #0f172a; border: 1px solid #475569; border-radius: 6px; padding: 0.75rem 1rem; color: #fff; font-size: 0.95rem; transition: border-color 0.2s; }
+    .form-add input:focus { border-color: #a855f7; outline: none; }
+    
+    .form-add button { background: #a855f7; color: #fff; border: none; border-radius: 6px; padding: 0.75rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-top: 0.5rem; }
+    .form-add button:hover { background: #c084fc; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>➕ Nova Entrega</h1>
+      <a href="/" class="btn-nav">← Voltar ao Painel</a>
+    </header>
+
+    <div class="card">
+      <form action="/entregas/add" method="POST" class="form-add">
+        <div class="form-group">
+          <label>Transportadora</label>
+          <input type="text" name="transportadora" placeholder="Ex: Alfa Transportes" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Região de Destino</label>
+          <input type="text" name="regiao" placeholder="Ex: Sudeste" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Prazo Limite (Em Dias)</label>
+          <input type="number" name="prazo_days" placeholder="Ex: 5" min="1" required>
+        </div>
+        
+        <button type="submit">Confirmar Cadastro</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
